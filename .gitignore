@@ -1,15 +1,8 @@
-# Scripts y código fuente (no se versiona por ahora)
-*.py
-*.py[cod]
-__pycache__/
-.venv/
-venv/
+# Carpeta local de la cursada (no se versiona)
+TESIS/
 
-# Carpetas locales (se irán sumando cuando corresponda)
-Audios/
-clases/
-scripts/
-Diseño de sistemas Informaticos mios/
+# Entorno virtual
+.venv/
 
 # LaTeX auxiliares
 *.aux
@@ -28,6 +21,9 @@ Diseño de sistemas Informaticos mios/
 # PPTX generados
 *.pptx
 
+# Imagenes sueltas
+*.png
+
 # OS
 Thumbs.db
 .DS_Store
@@ -38,8 +34,3 @@ desktop.ini
 .idea/
 *.swp
 *.swo
-
-# Audio
-*.m4a
-*.mp3
-*.wav
