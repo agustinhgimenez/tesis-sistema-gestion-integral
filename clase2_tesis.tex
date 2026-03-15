@@ -1,0 +1,299 @@
+% !TEX encoding = UTF-8
+\documentclass[12pt, a4paper]{article}
+
+% ── Paquetes ──
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{parskip}
+
+% ── Geometría ──
+\geometry{
+  left=2.5cm,
+  right=2.5cm,
+  top=3cm,
+  bottom=2.5cm
+}
+
+% ── Hyperref ──
+\hypersetup{
+  colorlinks=false,
+  pdfborder={0 0 0},
+  pdfauthor={Agustín Hugo Giménez},
+  pdftitle={Sistema de Gestión Integral para Empresa de Indumentaria Personalizada},
+  pdfsubject={Proyecto de Promoción y Síntesis},
+}
+
+% ── Encabezado y pie ──
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Sistema de Gestión Integral -- Presentación de Tesis}}
+\fancyhead[R]{\small\textit{Agustín Hugo Giménez}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Interlineado ──
+\onehalfspacing
+
+% ══════════════════════════════════════════════════════════
+\begin{document}
+
+% ── PORTADA ──
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+
+  {\Large\textsc{Facultad de Ingeniería del Ejército}}\\[0.3cm]
+  {\large Ingeniería en Informática}\\[0.3cm]
+  {\normalsize Proyecto de Promoción y Síntesis -- 2026}
+
+  \vspace{2cm}
+
+  {\huge\bfseries%
+    Sistema de Gestión Integral\\[0.3cm]
+    para Empresa de Indumentaria\\[0.3cm]
+    Personalizada}
+
+  \vspace{1cm}
+
+  {\Large Análisis, documentación y formalización de un\\
+    sistema de software en producción}
+
+  \vfill
+
+  \begin{tabular}{r l}
+    \textbf{Alumno:}      & Agustín Hugo Giménez \\
+    \textbf{Profesor:}     & Ing.\ Inf.\ CR (R) Gabriel Vicente López \\
+    \textbf{Carrera:}      & Ingeniería en Informática \\
+    \textbf{Universidad:}  & Facultad de Ingeniería del Ejército \\
+    \textbf{Año:}          & 2026 \\
+  \end{tabular}
+
+  \vspace{2cm}
+\end{titlepage}
+
+% ── ÍNDICE ──
+\tableofcontents
+\newpage
+
+% ══════════════════════════════════════════════════════════
+\section{Contexto -- La Organización}
+\label{sec:contexto}
+
+La organización sobre la cual se desarrolla el presente trabajo es una \textbf{PyME argentina del rubro textil e indumentaria personalizada}. Sus características principales son:
+
+\begin{itemize}
+  \item Opera \textbf{múltiples marcas comerciales} de forma simultánea.
+  \item Posee procesos productivos complejos: estampado, sublimación, bordado, serigrafía y DTF.
+  \item Venta multicanal: tienda online, WhatsApp, Instagram y showroom físico.
+  \item Cuenta con un equipo de aproximadamente \textbf{20 personas} distribuidas entre producción, ventas, diseño y administración.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{Ficha de la organización}
+\begin{tabular}{@{} l l @{}}
+  \toprule
+  \textbf{Aspecto}         & \textbf{Descripción} \\
+  \midrule
+  Tipo de empresa           & PyME Textil -- Argentina \\
+  Producto                  & Indumentaria personalizada \\
+  Canales de venta          & Online + Físico (multicanal) \\
+  Equipo                    & $\sim$20 personas operativas \\
+  Procesos productivos      & 5+ (estampado, sublimación, bordado, serigrafía, DTF) \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+
+% ══════════════════════════════════════════════════════════
+\section{Problema Identificado}
+\label{sec:problema}
+
+A partir del relevamiento realizado se identificaron los siguientes problemas críticos que afectan la operación diaria de la empresa:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Gestión manual multicanal.}
+    Los pedidos ingresan por múltiples canales, lo que genera errores, duplicaciones y pérdida de ventas.
+
+  \item \textbf{Sin trazabilidad productiva.}
+    Existen al menos 10 procesos y talleres externos sin ningún seguimiento digital de producción.
+
+  \item \textbf{Stock incontrolable.}
+    El control por prenda, color y talle resulta inviable sin un sistema centralizado.
+
+  \item \textbf{Cobros sin seguimiento.}
+    Señas, pagos parciales y facturación operan sin unificación ni control.
+
+  \item \textbf{Sin métricas de decisión.}
+    Ausencia de datos en tiempo real para la toma de decisiones operativas y estratégicas.
+\end{enumerate}
+
+
+% ══════════════════════════════════════════════════════════
+\section{Solución Propuesta}
+\label{sec:solucion}
+
+Se propone un \textbf{sistema web de gestión integral} que digitaliza todos los procesos del negocio. La solución se articula sobre los siguientes pilares:
+
+\begin{description}
+  \item[Arquitectura híbrida.]
+    Gestión interna desarrollada en PHP procedural junto con una tienda e-commerce construida con Laravel~9 (patrón MVC).
+
+  \item[Base de datos.]
+    Motor MySQL relacional con aproximadamente 45~tablas interconectadas.
+
+  \item[Integraciones.]
+    Mercado Pago (pagos online), Kommo CRM (gestión de clientes) y Google Sheets (reportes y sincronización).
+
+  \item[Estado.]
+    El sistema se encuentra \textbf{completamente implementado y funcionando} en producción.
+\end{description}
+
+
+% ══════════════════════════════════════════════════════════
+\section{Alcance del Sistema ERP}
+\label{sec:alcance-erp}
+
+El sistema cubre diez módulos funcionales que abarcan la totalidad de la operación:
+
+\begin{table}[h]
+\centering
+\caption{Módulos del sistema ERP}
+\begin{tabularx}{\textwidth}{@{} c l X @{}}
+  \toprule
+  \textbf{N.°} & \textbf{Módulo} & \textbf{Descripción} \\
+  \midrule
+  1  & Pedidos Multicanal   & Gestión unificada de pedidos desde todos los canales de venta. \\
+  2  & Producción Textil    & Seguimiento de procesos productivos con trazabilidad completa. \\
+  3  & Stock Inteligente    & Control por prenda, color y talle en tiempo real. \\
+  4  & Facturación y Pagos  & Seguimiento de señas, pagos parciales y facturación. \\
+  5  & Contabilidad         & Contabilidad operativa integrada al flujo del negocio. \\
+  6  & Proveedores          & Gestión de proveedores y talleres externos. \\
+  7  & Logística y Envíos   & Seguimiento de envíos y logística de entregas. \\
+  8  & E-Commerce           & Tienda online integrada con pagos y autogestión. \\
+  9  & CRM \& Marketing     & Gestión de clientes, email y WhatsApp marketing. \\
+  10 & Reportes y Métricas  & Métricas operativas y reportes en tiempo real. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+
+% ══════════════════════════════════════════════════════════
+\section{Funcionalidades Principales}
+\label{sec:funcionalidades}
+
+A continuación se destacan las funcionalidades más relevantes del sistema:
+
+\subsection{Presupuestos con IA}
+Interpretación mediante inteligencia artificial y cálculo automático de precios escalonados.
+
+\subsection{Producción}
+Seguimiento de 10 procesos productivos, talleres externos y trazabilidad por ítem individual.
+
+\subsection{Stock en Tiempo Real}
+Matriz \emph{prenda $\times$ color $\times$ talle} con reservas atómicas que garantizan consistencia de inventario.
+
+\subsection{E-Commerce}
+Catálogo de productos, personalización, carrito de compras e integración con Mercado~Pago.
+
+\subsection{CRM \& Marketing}
+CRM integrado con campañas de email y WhatsApp marketing, incluyendo monitoreo en tiempo real.
+
+
+% ══════════════════════════════════════════════════════════
+\section{Stack Tecnológico}
+\label{sec:stack}
+
+\begin{table}[h]
+\centering
+\caption{Componentes del stack tecnológico}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+  \toprule
+  \textbf{Capa}          & \textbf{Tecnologías} \\
+  \midrule
+  Backend                 & PHP~8 (procedural), Laravel~9 (MVC), 21~modelos Eloquent \\
+  Base de Datos           & MySQL, $\sim$45~tablas, 25~migraciones versionadas \\
+  Frontend                & Bootstrap~5, JavaScript, jQuery \\
+  Pagos                   & Mercado Pago SDK, Checkout Pro, Webhooks \\
+  Integraciones           & Kommo CRM, Google Sheets API, PHPMailer, Google OAuth~2.0 \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+
+% ══════════════════════════════════════════════════════════
+\section{Estado Actual del Proyecto}
+\label{sec:estado}
+
+\subsection{Lo que tenemos hecho}
+
+\begin{itemize}
+  \item Sistema operando en producción, gestionando el 100\,\% de la operación.
+  \item Más de 80 tipos de productos configurados con procesos diferenciados.
+  \item Múltiples marcas comerciales operando en la misma plataforma.
+  \item Tienda e-commerce activa con pagos online y autogestión de clientes.
+  \item Módulos de monitoreo, marketing y reportes en uso diario.
+\end{itemize}
+
+\subsection{Lo que nos falta (Tesis)}
+
+\begin{itemize}
+  \item Documentar la arquitectura con diagramas UML (clases, secuencia, componentes).
+  \item Modelar el esquema de datos y las reglas de negocio implementadas.
+  \item Evaluar la calidad con métricas de ingeniería (cohesión, acoplamiento).
+  \item Identificar oportunidades de refactorización y mejora técnica.
+  \item Redactar el documento de tesis con la metodología seleccionada.
+\end{itemize}
+
+
+% ══════════════════════════════════════════════════════════
+\section{Alcance de la Tesis}
+\label{sec:alcance-tesis}
+
+La tesis se centra en el \textbf{análisis y documentación formal} del sistema existente. El alcance abarca cinco ejes:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Análisis de arquitectura.}
+    Estudio detallado de la arquitectura del sistema, patrones utilizados y decisiones de diseño.
+
+  \item \textbf{Modelado UML.}
+    Diagramas de clases, secuencia y componentes que formalizan la estructura del software.
+
+  \item \textbf{Modelado de datos.}
+    Documentación del esquema de base de datos, relaciones y reglas de negocio implementadas.
+
+  \item \textbf{Evaluación de calidad.}
+    Métricas de cohesión, acoplamiento y calidad del código para medir la salud del sistema.
+
+  \item \textbf{Oportunidades de mejora.}
+    Identificación de áreas de refactorización y mejora técnica para la evolución futura.
+\end{enumerate}
+
+
+% ══════════════════════════════════════════════════════════
+\section{Objetivo de la Tesis}
+\label{sec:objetivo}
+
+Se plantean tres objetivos principales:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Analizar y documentar} un sistema de gestión ya en producción aplicando metodologías de ingeniería de software.
+
+  \item \textbf{Demostrar el impacto} de la digitalización integral en una PyME textil argentina mediante métricas concretas y medibles.
+
+  \item \textbf{Producir documentación técnica y funcional} completa que sirva de base para el mantenimiento y la evolución futura del sistema.
+\end{enumerate}
+
+% ══════════════════════════════════════════════════════════
+
+\end{document}

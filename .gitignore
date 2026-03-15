@@ -1,0 +1,45 @@
+# Scripts y código fuente (no se versiona por ahora)
+*.py
+*.py[cod]
+__pycache__/
+.venv/
+venv/
+
+# Carpetas locales (se irán sumando cuando corresponda)
+Audios/
+clases/
+scripts/
+Diseño de sistemas Informaticos mios/
+
+# LaTeX auxiliares
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+
+# PPTX generados
+*.pptx
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Audio
+*.m4a
+*.mp3
+*.wav
